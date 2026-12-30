@@ -16,12 +16,12 @@ My dotfiles backup — Windows and WSL (Ubuntu-22.04). Copy what you need onto a
 - `terminal/settings.json`: Windows Terminal, goes to `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\`
 - `pwsh/profile.ps1`: PowerShell 7 profile, goes to `~/Documents/PowerShell/`
 - `vscode/`: `setting.json`, `keybindings.json`, extension list
-- `gvim/`: `vimrc.txt` → `~/_vimrc`, `gvimrc.txt` → `~/_gvimrc`
+- `gvim/`: `.vimrc` → `~/_vimrc`, `.gvimrc` → `~/_gvimrc`
 - `chrome/vimuim.txt`: Vimium key mappings
 
 **wsl/**
-- `zshrc.txt` → `~/.zshrc`
-- `vimrc.txt` → `~/.vimrc`
+- `.zshrc` → `~/.zshrc`
+- `.vimrc` → `~/.vimrc`
 - `tmux.conf` → `~/.tmux.conf`
 - `starship.toml` → `~/.config/starship.toml`
 - `yazi/` → `~/.config/yazi/` (keymap, theme, init.lua, package.toml)
@@ -31,15 +31,15 @@ My dotfiles backup — Windows and WSL (Ubuntu-22.04). Copy what you need onto a
 ```bash
 cp starship/starship.toml ~/.config/starship.toml
 cp wsl/starship.toml ~/.config/starship.toml          # inside WSL
-cp wsl/zshrc.txt ~/.zshrc
+cp wsl/.zshrc ~/.zshrc
 cp wsl/tmux.conf ~/.tmux.conf
 cp windows/vscode/setting.json ~/AppData/Roaming/Code/User/settings.json
 cp windows/vscode/keybindings.json ~/AppData/Roaming/Code/User/keybindings.json
 cp windows/pwsh/profile.ps1 ~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1
-cp windows/gvim/vimrc.txt ~/_vimrc
-cp windows/gvim/gvimrc.txt ~/_gvimrc
+cp windows/gvim/.vimrc ~/_vimrc
+cp windows/gvim/.gvimrc ~/_gvimrc
 ```
 
 ## Note
 
-`SENSENOVA_API_KEY` in `wsl/zshrc.txt` is a placeholder — fill in the real value after restoring. No secrets live in this repo.
+`SENSENOVA_API_KEY` in `wsl/.zshrc` is a placeholder — fill in the real value after restoring. No secrets live in this repo.
