@@ -1,31 +1,26 @@
-
 " ========== 基础设置 ==========
-set nocompatible
 set number
 set relativenumber
-
-set encoding=utf-8
-set nospell
-set lazyredraw
-set ttyfast
+set shiftwidth=4
 
 " ========== 光标形状 ==========
 let &t_SI = "\e[6 q"
 let &t_SR = "\e[4 q"
 let &t_EI = "\e[2 q"
-autocmd VimEnter * silent !echo -ne "\e[2 q"
-autocmd InsertLeave * silent !echo -ne "\e[2 q"
-autocmd InsertEnter * if mode() =~ 'r' | silent !echo -ne "\e[4 q" | endif
+augroup vimrc_cursor_shape
+  autocmd!
+  autocmd VimEnter * silent !echo -ne "\e[2 q"
+  autocmd InsertLeave * silent !echo -ne "\e[2 q"
+  autocmd InsertEnter * if mode() =~ 'r' | silent !echo -ne "\e[4 q" | endif
+augroup END
 
 let g:loaded_matchparen = 1
 inoremap jk <Esc>l
-
-syntax on
 filetype plugin indent on
+syntax on
 
 set ttimeoutlen=20
 set cursorline
-set showcmd
 let mapleader = " "
 
 " ========== 剪贴板 ==========
@@ -52,8 +47,6 @@ nnoremap L $
 
 " ========== 窗口跳转 ==========
 nnoremap <leader>h <C-w>h
-nnoremap <leader>j <C-w>j
-nnoremap <leader>k <C-w>k
 nnoremap <leader>l <C-w>l
 
 " ========== 快捷键 ==========
@@ -61,6 +54,13 @@ nnoremap J 5j
 vnoremap J 5j
 nnoremap K 5k
 vnoremap K 5k
+
+nnoremap <leader>j 15jzz
+vnoremap <leader>j 15jzz
+
+nnoremap <leader>k 15kzz
+vnoremap <leader>k 15kzz
+
 nnoremap <leader>s :w<CR>
 
 " ========== EasyMotion ==========
@@ -75,40 +75,26 @@ hi EasyMotionShade ctermfg=darkgray
 
 " ========== 插件 (合并为一处) ==========
 call plug#begin('~/.vim/plugged')
-" 核心：补全+语法检查
-Plug 'neoclide/coc.nvim', {'branch': 'release'}
-" 语法高亮增强
-Plug 'sheerun/vim-polyglot'
 " 其他
 Plug 'jiangmiao/auto-pairs'
-Plug 'preservim/nerdtree'
 Plug 'tpope/vim-commentary'
 Plug 'itchyny/lightline.vim'
 Plug 'easymotion/vim-easymotion'
 Plug 'tpope/vim-surround'
 call plug#end()
 
-" ========== auto-pairs 与 coc 兼容 ==========
-" 禁止 auto-pairs 接管 <CR>，避免与 coc.nvim 补全确认冲突导致意外退出插入模式
+" ========== auto-pairs ==========
+" 不让 auto-pairs 接管 <CR>，交给下面的 cr_handler 处理括号内回车
 let g:AutoPairsMapCR = 0
 
-" ========== coc.nvim 配置 ==========
+" ========== 原生补全（无语义补全）==========
+" <C-n>/<C-p> 补当前缓冲区出现过的词；菜单可见时 Tab/S-Tab 切换，回车确认
+set completeopt=menuone,noinsert
 
-" 禁止 coc.nvim 自动修改映射
-let g:coc_disable_mappings_check = 1
+inoremap <silent><expr> <TAB>   pumvisible() ? "\<C-n>" : "\<Tab>"
+inoremap <silent><expr> <S-TAB> pumvisible() ? "\<C-p>" : "\<C-h>"
 
-" Tab：补全菜单可见时选择下一个，否则触发补全
-inoremap <silent><expr> <TAB>
-      \ coc#pum#visible() ? coc#pum#next(1) :
-      \ pumvisible() ? "\<C-n>" :
-      \ CheckBackspace() ? "\<Tab>" :
-      \ coc#refresh()
-
-" Shift-Tab：选择上一个
-inoremap <silent><expr> <S-TAB>
-      \ coc#pum#visible() ? coc#pum#prev(1) : pumvisible() ? "\<C-p>" : "\<C-h>"
-
-" Enter 处理：补全确认 > 括号展开 (仅 C/C++) > 普通换行
+" Enter：补全确认 > 括号展开 (仅 C/C++) > 普通换行
 function! s:should_expand_bracket() abort
   if index(['c', 'cpp', 'objc', 'objcpp'], &filetype) < 0
     return 0
@@ -118,57 +104,56 @@ function! s:should_expand_bracket() abort
   if col <= 0 || col >= len(line)
     return 0
   endif
-  let before = line[col - 1]
-  let after  = line[col]
+  let before = strpart(line, col - 1, 1)
+  let after  = strpart(line, col, 1)
   return (before == '(' && after == ')')
         \ || (before == '{' && after == '}')
         \ || (before == '[' && after == ']')
 endfunction
 
+" 把 (|) 拆成三行：开括号行 / 缩进好的空行(光标停这) / 闭括号行
+function! ExpandBracket() abort
+  let lnum   = line('.')
+  let line   = getline(lnum)
+  let col    = col('.') - 1
+  let head   = strpart(line, 0, col)
+  let tail   = strpart(line, col)
+  let indent = matchstr(line, '^\s*')
+  let inner  = indent . repeat(' ', shiftwidth())
+  call setline(lnum, head)
+  call append(lnum, [inner, indent . tail])
+  call cursor(lnum + 1, len(inner) + 1)
+  return ''
+endfunction
+
 function! s:cr_handler() abort
-  if coc#pum#visible()
-    return coc#pum#confirm()
-  endif
   if pumvisible()
     return "\<C-y>"
   endif
   if s:should_expand_bracket()
-    return "\<CR>\<ESC>=kO"
+    " 用 <C-r>= 调函数做行拆分，这样不会丢掉插入模式
+    return "\<C-r>=ExpandBracket()\<CR>"
   endif
   return "\<CR>"
 endfunction
 inoremap <silent><expr> <CR> <SID>cr_handler()
 
-" 跳转到错误
-nmap <leader>e <Plug>(coc-diagnostic-next)
-nmap <leader>E <Plug>(coc-diagnostic-prev)
 
-" 跳转到定义 / 引用 / 类型定义
-nmap <leader>gd <Plug>(coc-definition)
-nmap <leader>gr <Plug>(coc-references)
-nmap <leader>gy <Plug>(coc-type-definition)
-
-" 重命名变量 (C/C++重构极其有用)
-nmap <leader>rn <Plug>(coc-rename)
-
-
-" ========== coc.nvim 补全菜单配色 ==========
+" ========== 补全菜单配色 ==========
 hi Pmenu ctermbg=235 ctermfg=white
 hi PmenuSel ctermbg=24 ctermfg=white
 hi PmenuSbar ctermbg=238
 hi PmenuThumb ctermbg=24
 nnoremap <BS> <<
-nnoremap <Tab> >>
+nnoremap <leader>q :q!<CR>
 set scrolloff=5
-
+command! Q q!
 "=================lightline=================
 set laststatus=2
 let g:lightline = {
       \ 'colorscheme': 'wombat',
       \ }
 
-set shortmess+=I     
-set shortmess+=W      
-set shortmess+=a       
+set shortmess+=IWa
 set noshowmode          
 set noshowcmd           

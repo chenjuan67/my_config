@@ -1,5 +1,6 @@
 [app]
-overall = { bg = "#1e1e2e" }
+# bg = "reset" 表示不绘制背景，交给终端的默认背景（配合终端透明度即可透出桌面）
+overall = { bg = "reset" }
 
 [mgr]
 cwd = { fg = "#94e2d5" }

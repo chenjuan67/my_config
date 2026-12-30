@@ -1,5 +1,8 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
+[os]
+disabled=false
+
 [aws]
 symbol = " "
 
@@ -228,7 +231,7 @@ Zorin = " "
 
 [package]
 symbol = "󰏗 "
-disabled=true
+disabled = true
 
 [perl]
 symbol = " "
@@ -307,5 +310,3 @@ symbol = " "
 
 [zig]
 symbol = " "
-[git_status]
-disabled = true

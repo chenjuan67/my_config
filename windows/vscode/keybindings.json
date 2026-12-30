@@ -1,6 +1,38 @@
+[
+  {
+    "key": "alt+h",
+    "command": "workbench.action.focusLeftGroup",
+    "when": "editorTextFocus",
+  },
+  {
+    "key": "alt+l",
+    "command": "workbench.action.focusRightGroup",
+    "when": "editorTextFocus",
+  },
 
-mmand": "selectNextSuggestion",
+  {
+    "key": "ctrl+=",
+    "command": "workbench.action.terminal.fontZoomIn",
+    "when": "terminalFocus",
+  },
+  {
+    "key": "ctrl+-",
+    "command": "workbench.action.terminal.fontZoomOut",
+    "when": "terminalFocus",
+  },
+  {
+    "key": "ctrl+0",
+    "command": "workbench.action.terminal.fontZoomReset",
+    "when": "terminalFocus",
+  },
+  {
+    "key": "tab",
+    "command": "selectNextSuggestion",
     "when": "editorTextFocus && suggestWidgetVisible",
+  },
+  {
+    "key": "alt+b",
+    "command": "workbench.action.toggleSidebarVisibility",
   },
   {
     "key": "tab",
@@ -157,5 +189,66 @@ mmand": "selectNextSuggestion",
     "command": "workbench.action.closeActiveEditor",
     "when": "!editorTextFocus && !inputFocus && !editableEditorFocus && !terminalFocus",
   },
+  {
+    "key": "alt+v",
+    "command": "workbench.action.terminal.split",
+    "when": "terminalFocus",
+  },
+  {
+    "key": "alt+s",
+    "command": "workbench.action.terminal.new",
+    "when": "terminalFocus",
+  },
+  {
+    "key": "alt+l",
+    "command": "workbench.action.terminal.focusNextPane",
+    "when": "terminalFocus",
+  },
+  {
+    "key": "alt+h",
+    "command": "workbench.action.terminal.focusPreviousPane",
+    "when": "terminalFocus",
+  },
+  {
+    "key": "alt+j",
+    "command": "workbench.action.terminal.focusNext",
+    "when": "terminalFocus",
+  },
+  {
+    "key": "alt+k",
+    "command": "workbench.action.terminal.focusPrevious",
+    "when": "terminalFocus",
+  },
+  {
+    "key": "alt+d",
+    "command": "editor.action.addSelectionToNextFindMatch",
+    "when": "editorFocus",
+  },
+  {
+    "key": "ctrl+=",
+    "command": "editor.action.fontZoomIn",
+    "when": "editorFocus",
+  },
+  {
+    "key": "ctrl+-",
+    "command": "editor.action.fontZoomOut",
+    "when": "editorFocus",
+  },
+  // {
+  //   "key": "ctrl+q",
+  //   "command": "workbench.action.quickOpenView",
+  //   "when": "editorTextFocus",
+  // },
+  {
+    "key": "ctrl+q",
+    "command": "-workbench.action.quickOpenView",
+  },
+  {
+    "key": "alt+c",
+    "command": "workbench.action.terminal.sendSequence",
+    "args": {
+      "text": "\u0003",
+    },
+    "when": "terminalFocus",
+  },
 ]
-
