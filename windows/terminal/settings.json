@@ -1,0 +1,252 @@
+{
+    "$help": "https://aka.ms/terminal-documentation",
+    "$schema": "https://aka.ms/terminal-profiles-schema",
+    "actions":
+    [
+        {
+            "command":
+            {
+                "action": "copy",
+                "singleLine": false
+            },
+            "id": "User.copy.644BA8F2"
+        },
+        {
+            "command": "paste",
+            "id": "User.paste"
+        },
+        {
+            "command":
+            {
+                "action": "splitPane",
+                "split": "auto",
+                "splitMode": "duplicate"
+            },
+            "id": "User.splitPane.A6751878"
+        },
+        {
+            "command": "find",
+            "id": "User.find"
+        }
+    ],
+    "alwaysOnTop": false,
+    "alwaysShowTabs": true,
+    "centerOnLaunch": true,
+    "compatibility.enableUnfocusedAcrylic": false,
+    "copyFormatting": "none",
+    "copyOnSelect": true,
+    "defaultInputScope": "alphanumericHalfWidth",
+    "defaultProfile": "{5fb123f1-af88-5b5c-8953-d14a8def1978}",
+    "disableAnimations": true,
+    "disabledProfileSources":
+    [
+        "Windows.Terminal.Azure"
+    ],
+    "focusFollowMouse": true,
+    "initialCols": 100,
+    "initialRows": 40,
+    "keybindings":
+    [
+        {
+            "id": null,
+            "keys": "ctrl+tab"
+        },
+        {
+            "id": "User.copy.644BA8F2",
+            "keys": "ctrl+c"
+        },
+        {
+            "id": null,
+            "keys": "ctrl+shift+tab"
+        },
+        {
+            "id": "Terminal.OpenNewTab",
+            "keys": "alt+s"
+        },
+        {
+            "id": "User.find",
+            "keys": "ctrl+shift+f"
+        },
+        {
+            "id": "User.paste",
+            "keys": "ctrl+v"
+        },
+        {
+            "id": "User.splitPane.A6751878",
+            "keys": "alt+shift+d"
+        },
+        {
+            "id": "User.splitPane.A6751878",
+            "keys": "alt+n"
+        },
+        {
+            "id": null,
+            "keys": "ctrl+shift+t"
+        },
+        {
+            "id": "Terminal.PrevTab",
+            "keys": "alt+k"
+        },
+        {
+            "id": "Terminal.NextTab",
+            "keys": "alt+j"
+        },
+        {
+            "id": "Terminal.CloseWindow",
+            "keys": "alt+x"
+        },
+        {
+            "id": "Terminal.OpenNewTabProfile0",
+            "keys": "alt+1"
+        },
+        {
+            "id": null,
+            "keys": "alt+f4"
+        },
+        {
+            "id": "Terminal.OpenNewTabProfile1",
+            "keys": "alt+2"
+        },
+        {
+            "id": "Terminal.OpenNewTabProfile2",
+            "keys": "alt+3"
+        },
+        {
+            "id": "Terminal.ClosePane",
+            "keys": "ctrl+w"
+        },
+        {
+            "id": null,
+            "keys": "ctrl+shift+w"
+        },
+        {
+            "id": "Terminal.OpenTabRenamer",
+            "keys": "alt+r"
+        },
+        {
+            "id": null,
+            "keys": "ctrl+shift+period"
+        },
+        {
+            "id": "Terminal.MoveFocusRight",
+            "keys": "alt+l"
+        },
+        {
+            "id": "Terminal.MoveFocusLeft",
+            "keys": "alt+h"
+        }
+    ],
+    "language": "zh-Hans",
+    "launchMode": "default",
+    "newTabMenu":
+    [
+        {
+            "type": "remainingProfiles"
+        }
+    ],
+    "profiles":
+    {
+        "defaults":
+        {
+            "antialiasingMode": "cleartype",
+            "backgroundImage": "C:\\Users\\31465\\Desktop\\\u58c1\u7eb8\\\u7eff\u5e55\u7ea2\u56f4\u5dfe\u5c11\u5973.jpg",
+            "backgroundImageAlignment": "bottomRight",
+            "backgroundImageOpacity": 0.5,
+            "backgroundImageStretchMode": "uniformToFill",
+            "bellStyle": "none",
+            "colorScheme": "Tokyo Night",
+            "font":
+            {
+                "face": "JetBrainsMonoNL Nerd Font",
+                "size": 15,
+                "weight": "medium"
+            },
+            "intenseTextStyle": "all",
+            "opacity": 100,
+            "padding": "50,8,8,8",
+            "scrollbarState": "hidden",
+            "useAcrylic": false
+        },
+        "list":
+        [
+            {
+                "colorScheme": "Tokyo Night",
+                "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+                "hidden": true,
+                "name": "Windows PowerShell"
+            },
+            {
+                "commandline": "%SystemRoot%\\System32\\cmd.exe",
+                "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+                "hidden": true,
+                "name": "\u547d\u4ee4\u63d0\u793a\u7b26"
+            },
+            {
+                "colorScheme": "Tokyo Night",
+                "commandline": "\"C:\\Program Files\\PowerShell\\7\\pwsh.exe\" -nologo",
+                "guid": "{5fb123f1-af88-5b5c-8953-d14a8def1978}",
+                "hidden": false,
+                "name": "PowerShell 7",
+                "source": "Windows.Terminal.PowershellCore"
+            },
+            {
+                "backgroundImage": "C:\\Users\\31465\\Desktop\\\u58c1\u7eb8\\\u7eff\u5e55\u7ea2\u56f4\u5dfe\u5c11\u5973.jpg",
+                "colorScheme": "Tokyo Night",
+                "font":
+                {
+                    "face": "JetBrainsMonoNL Nerd Font"
+                },
+                "guid": "{a64280f7-2179-5b39-836a-7b74a8ee0f5f}",
+                "hidden": false,
+                "name": "Ubuntu-22.04",
+                "source": "Microsoft.WSL",
+                "startingDirectory": "D:\\WSL\\Ubuntu"
+            },
+            {
+                "backgroundImage": "C:\\Users\\31465\\Desktop\\\u58c1\u7eb8\\\u7eff\u5e55\u7ea2\u56f4\u5dfe\u5c11\u5973.jpg",
+                "colorScheme": "Tokyo Night",
+                "commandline": "ssh gpu",
+                "font":
+                {
+                    "face": "JetBrainsMonoNL Nerd Font"
+                },
+                "guid": "{e7b8f2a1-1234-5678-9abc-def012345678}",
+                "hidden": false,
+                "icon": "D:\\icon\\window.png",
+                "name": "gpu",
+                "startingDirectory": "D:\\WSL\\Ubuntu"
+            }
+        ]
+    },
+    "schemes":
+    [
+        {
+            "background": "#1A1B26",
+            "black": "#15161E",
+            "blue": "#7AA2F7",
+            "brightBlack": "#414868",
+            "brightBlue": "#7AA2F7",
+            "brightCyan": "#7DCFFF",
+            "brightGreen": "#9ECE6A",
+            "brightPurple": "#BB9AF7",
+            "brightRed": "#F7768E",
+            "brightWhite": "#C0CAF5",
+            "brightYellow": "#E0AF68",
+            "cursorColor": "#C0CAF5",
+            "cyan": "#7DCFFF",
+            "foreground": "#C0CAF5",
+            "green": "#9ECE6A",
+            "name": "Tokyo Night",
+            "purple": "#BB9AF7",
+            "red": "#F7768E",
+            "selectionBackground": "#283457",
+            "white": "#A9B1D6",
+            "yellow": "#E0AF68"
+        }
+    ],
+    "showTabsFullscreen": false,
+    "showTabsInTitlebar": true,
+    "themes": [],
+    "windowingBehavior": "useAnyExisting"
+}

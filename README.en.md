@@ -20,6 +20,7 @@ Configuration for Windows
 - **gvim/vimrc.txt**: Shared GVim/Vim configuration
 - **gvim/gvimrc.txt**: GVim-only settings (window size, font, guioptions, ...)
 - **pwsh/profile.ps1**: PowerShell 7 profile (cached Starship init, PSReadLine Vi mode, aliases, yazi wrapper, ...)
+- **terminal/settings.json**: Windows Terminal settings (profiles / color scheme / keybindings; actual path is `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json`)
 - **vscode/**:
   - **keybindings.json**: VSCode keyboard shortcut bindings
   - **setting.json**: VSCode editor settings

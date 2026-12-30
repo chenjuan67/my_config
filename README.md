@@ -20,6 +20,7 @@ Windows 系统下的配置
 - **gvim/vimrc.txt**: GVim/Vim 编辑器通用配置
 - **gvim/gvimrc.txt**: GVim 专属配置（窗口大小、字体、guioptions 等）
 - **pwsh/profile.ps1**: PowerShell 7 配置文件（Starship 缓存初始化、PSReadLine Vi 模式、别名、yazi 包装器等）
+- **terminal/settings.json**: Windows Terminal 配置（profiles / 配色 / 键位；实际路径为 `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json`）
 - **vscode/**:
   - **keybindings.json**: VSCode 键盘快捷键绑定
   - **setting.json**: VSCode 编辑器设置
